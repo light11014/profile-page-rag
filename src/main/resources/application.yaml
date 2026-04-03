@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: personal-rag
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      embedding:
+        options:
+          model: text-embedding-3-small # 텍스트 → 벡터 변환할 때 쓸 OpenAI 임베딩 모델
+
+    vectorstore:
+      qdrant:
+        # Qdrant 서버 주소 (Docker 로컬이면 localhost)
+        host: localhost
+
+        # Qdrant gRPC 포트
+        # 6333 = REST API (대시보드, HTTP)
+        # 6334 = gRPC (Spring AI가 실제로 통신하는 포트)
+        port: 6334
+
+        # Qdrant 안에서 벡터들을 저장할 공간 이름
+        # RDB로 치면 테이블 이름
+        collection-name: personal-context
+
+        # 앱 시작 시 collection 없으면 자동 생성
+        # collection = 벡터 저장 공간
+        initialize-schema: true
+
+        # 벡터 차원수. 임베딩 모델에 맞게 고정해야 함
+        dimensions: 1536
+
+  server:
+    port: 8080
+
+ingestion:
+  enabled: false
