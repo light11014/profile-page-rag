@@ -208,7 +208,7 @@
 </div>
 
 <script>
-  const BASE = 'http://localhost:8080/api/rag';
+  const BASE = '/api/rag';
 
   function startChat() {
     const text = document.getElementById('q1').value.trim();
@@ -242,7 +242,7 @@
       add('ai', json.data || json.message || '응답을 받을 수 없습니다.');
     } catch {
       document.getElementById('typing')?.remove();
-      add('ai', '⚠️ 서버 연결 실패. localhost:8080 확인하세요.');
+      add('ai', '⚠️ 서버 연결 실패. 서버를 확인하세요.');
     }
 
     if (btn) btn.disabled = false;
